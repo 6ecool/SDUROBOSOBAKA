@@ -1,0 +1,40 @@
+# Real-world campus configuration for physical Unitree Go2 Edu (4D LiDAR L1 + SportMode).
+# Open bounds with zero simulated walls; dynamic 4D LiDAR perception maps obstacles live,
+# and operators can save/record named campus landmarks directly from the Web Dashboard (:8090).
+
+robot:
+  name: unitree_go2_edu
+  footprint_radius_m: 0.24
+  planning_inflation_m: 0.32
+  grid_resolution_m: 0.20
+
+floors:
+  - floor_id: 1
+    name: "Floor 1 - Main Campus Level"
+    z_m: 0.0
+    bounds:
+      x_min: -25.0
+      x_max: 25.0
+      y_min: -25.0
+      y_max: 25.0
+    walls: []
+
+  - floor_id: 2
+    name: "Floor 2 - Upper Campus Level"
+    z_m: 3.2
+    bounds:
+      x_min: -25.0
+      x_max: 25.0
+      y_min: -25.0
+      y_max: 25.0
+    walls: []
+
+connectors: []
+
+landmarks:
+  origin_dock:
+    name: "Origin / Home Station"
+    floor_id: 1
+    xyz: [0.00, 0.00, 0.00]
+    yaw_rad: 0.00
+    color: [0.16, 0.62, 0.96]

@@ -1,0 +1,22 @@
+# Python & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# MuJoCo Studio runtime / baked files (keep workspace clean if generated locally)
+.studio_runtime/
+
+# ROS 2 build artifacts on Jetson Orin
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Maps & logs
+*.db
+*.pgm
+*.mcap
+*.log

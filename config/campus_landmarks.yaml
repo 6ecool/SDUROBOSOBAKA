@@ -1,0 +1,119 @@
+# Multi-floor indoor campus topology, walls, connectors, and named landmarks
+# Shared identically by both the MuJoCo local simulation and Jetson Orin ROS 2 stack.
+
+robot:
+  name: unitree_go2_edu
+  footprint_radius_m: 0.36
+  planning_inflation_m: 0.44
+  grid_resolution_m: 0.20
+
+floors:
+  - floor_id: 1
+    name: "Floor 1 - Ground Atrium"
+    z_m: 0.0
+    bounds:
+      x_min: -6.0
+      x_max: 6.0
+      y_min: -5.0
+      y_max: 2.6
+    # Rectangular static walls/barriers: [x_center, y_center, half_x, half_y, height]
+    walls:
+      # Outer perimeter walls
+      - [0.0, -4.95, 6.0, 0.08, 1.1]
+      - [-5.95, -1.2, 0.08, 3.8, 1.1]
+      - [5.95, -1.2, 0.08, 3.8, 1.1]
+      # North barrier separating 1F main corridor from under-ramp structure
+      - [1.8, 0.78, 4.1, 0.08, 0.9]
+      # Room divider wall along y = -1.75 with 3 wide doorways (x=-4.2, x=0.2, x=4.4)
+      - [-5.6, -1.75, 0.35, 0.08, 1.0]
+      - [-2.0, -1.75, 1.15, 0.08, 1.0]
+      - [2.3, -1.75, 1.05, 0.08, 1.0]
+      - [5.65, -1.75, 0.30, 0.08, 1.0]
+      # Inter-room partitions on Floor 1 (y in [-4.9, -1.8])
+      - [-2.1, -3.35, 0.08, 1.55, 1.0]
+      - [2.2, -3.35, 0.08, 1.55, 1.0]
+    # Regions blocked only in the 2D occupancy grid (e.g. under the rising ramp)
+    grid_blockers:
+      - [1.85, 1.75, 4.15, 0.92]
+
+  - floor_id: 2
+    name: "Floor 2 - Academic Mezzanine"
+    z_m: 1.08
+    bounds:
+      x_min: -6.0
+      x_max: 6.0
+      y_min: 2.0
+      y_max: 9.2
+    # Deck slabs (for visual/collision geometry): [x_center, y_center, half_x, half_y]
+    deck_slabs:
+      - [0.0, 6.55, 6.0, 2.65]       # y: [3.90, 9.20]
+      - [4.77, 3.00, 1.23, 0.90]     # Landing bay x: [3.54, 6.00], y: [2.10, 3.90]
+    walls:
+      # Outer perimeter walls & mezzanine edge railings
+      - [0.0, 9.15, 6.0, 0.08, 1.1]
+      - [-5.95, 6.55, 0.08, 2.65, 1.1]
+      - [5.95, 5.65, 0.08, 3.55, 1.1]
+      # Mezzanine edge guard along y = 3.95 (leaves landing opening x in [3.4, 5.9] open)
+      - [-1.25, 3.95, 4.65, 0.07, 0.65]
+      # Landing bay south edge guard
+      - [4.77, 2.15, 1.20, 0.07, 0.65]
+      # Room divider wall along y = 6.35 with 3 wide doorways (x=-4.2, x=0.0, x=4.2)
+      - [-5.6, 6.35, 0.35, 0.08, 1.0]
+      - [-2.1, 6.35, 1.05, 0.08, 1.0]
+      - [2.1, 6.35, 1.05, 0.08, 1.0]
+      - [5.65, 6.35, 0.30, 0.08, 1.0]
+      # Inter-room partitions on Floor 2 (y in [6.4, 9.1])
+      - [-2.1, 7.75, 0.08, 1.35, 1.0]
+      - [2.1, 7.75, 0.08, 1.35, 1.0]
+
+connectors:
+  - connector_id: "main_ramp_1f_2f"
+    name: "Central Atrium Ramp (1F <-> 2F)"
+    type: "ramp"
+    from_floor: 1
+    to_floor: 2
+    width_m: 1.60
+    entry_xyz: [-4.40, 1.40, 0.00]
+    start_xyz: [-3.60, 1.80, 0.00]
+    end_xyz: [3.40, 3.00, 1.08]
+    exit_xyz: [4.35, 3.16, 1.08]
+    approach_radius_m: 0.42
+    climb_speed_mps: 0.42
+
+landmarks:
+  1f_lobby:
+    name: "1F Main Lobby"
+    floor_id: 1
+    xyz: [-4.20, -3.20, 0.00]
+    yaw_rad: 1.5708
+    color: [0.16, 0.62, 0.96]
+  1f_lecture_hall:
+    name: "1F Lecture Hall A"
+    floor_id: 1
+    xyz: [0.20, -3.40, 0.00]
+    yaw_rad: 1.5708
+    color: [0.22, 0.78, 0.48]
+  1f_cafe:
+    name: "1F Campus Cafe"
+    floor_id: 1
+    xyz: [4.40, -2.80, 0.00]
+    yaw_rad: 3.1416
+    color: [0.96, 0.66, 0.16]
+  2f_robotics_lab:
+    name: "2F Robotics Lab"
+    floor_id: 2
+    xyz: [4.20, 7.65, 1.08]
+    yaw_rad: 1.5708
+    color: [0.92, 0.30, 0.36]
+  2f_library:
+    name: "2F Quiet Library"
+    floor_id: 2
+    xyz: [0.00, 7.85, 1.08]
+    yaw_rad: -1.5708
+    color: [0.64, 0.42, 0.94]
+  2f_office:
+    name: "2F Faculty Office"
+    floor_id: 2
+    xyz: [-4.20, 7.45, 1.08]
+    yaw_rad: -1.5708
+    color: [0.18, 0.80, 0.82]

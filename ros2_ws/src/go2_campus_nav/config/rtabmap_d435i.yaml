@@ -1,0 +1,41 @@
+rtabmap:
+  ros__parameters:
+    frame_id: "base_link"
+    odom_frame_id: "odom"
+    map_frame_id: "map"
+    subscribe_depth: true
+    subscribe_rgb: true
+    subscribe_scan: false
+    subscribe_imu: true
+    approx_sync: true
+    wait_imu_to_init: true
+    queue_size: 20
+
+    # Visual + 3D alignment optimized for indoor multi-floor corridors & stairs/ramps
+    Reg/Strategy: "0"                 # 0 = Visual (RGB-D), 2 = Visual+ICP if LiDAR added
+    Vis/FeatureType: "6"              # GFTT/BRIEF fast & reliable on Jetson Orin
+    Vis/MaxFeatures: "600"
+    Vis/MinInliers: "15"
+    Optimizer/GravitySigma: "0.3"     # Anchors vertical Z drift across floors using D435i IMU
+    RGBD/NeighborLinkRefining: "true"
+    RGBD/LoopClosureReextractFeatures: "true"
+    RGBD/AngularUpdate: "0.05"
+    RGBD/LinearUpdate: "0.05"
+    Grid/FromDepth: "true"
+    Grid/MaxObstacleHeight: "1.1"
+    Grid/MinGroundHeight: "-0.12"
+    Grid/MaxGroundHeight: "0.14"
+    Grid/CellSize: "0.05"
+    Mem/IncrementalMemory: "true"
+    Mem/InitWMWithAllNodes: "true"
+
+rgbd_odometry:
+  ros__parameters:
+    frame_id: "base_link"
+    odom_frame_id: "odom"
+    publish_tf: true
+    approx_sync: true
+    wait_imu_to_init: true
+    Odom/Strategy: "0"
+    Odom/ResetCountdown: "1"
+    Vis/MaxFeatures: "500"
